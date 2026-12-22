@@ -7,9 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.ConcatAdapter
-import com.example.playlistmaker.creator.Creator
 import com.example.playlistmaker.databinding.ActivitySearchBinding
 import com.example.playlistmaker.domain.search.model.Track
 import com.example.playlistmaker.ui.common.StateViewTools
@@ -21,10 +19,11 @@ import com.example.playlistmaker.ui.search.adapter.TrackAdapter
 import com.example.playlistmaker.ui.search.view_model.SearchContent
 import com.example.playlistmaker.ui.search.view_model.SearchUiState
 import com.example.playlistmaker.ui.search.view_model.TracksViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SearchActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySearchBinding
-    private lateinit var viewModel: TracksViewModel
+    private val viewModel: TracksViewModel by viewModel()
     private val adapter = TrackAdapter()
     private val searchAdapter = TrackAdapter()
     private var renderedContent: SearchContent? = null
@@ -33,9 +32,6 @@ class SearchActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySearchBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        val factory = Creator.providerSearchFactory(applicationContext)
-        viewModel = ViewModelProvider(this, factory)[TracksViewModel::class.java]
 
         binding.tracksList.adapter = adapter
         binding.searchHistoryList.adapter = ConcatAdapter(

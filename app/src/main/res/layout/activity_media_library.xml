@@ -8,11 +8,12 @@
     tools:context=".ui.medialibrary.activity.MediaLibraryActivity">
 
     <TextView
+        android:id="@+id/mediaLibraryPlaceholder"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
-        android:text="@string/media_library"
         android:textColor="@color/text_color"
-        android:textSize="@dimen/debug_text_size" />
+        android:textSize="@dimen/debug_text_size"
+        tools:text="@string/media_library" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

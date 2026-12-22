@@ -5,19 +5,12 @@ import com.example.playlistmaker.data.search.dto.TrackSearchRequest
 import com.example.playlistmaker.data.search.dto.TrackSearchResponse
 import com.google.gson.JsonParseException
 import retrofit2.Call
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 import java.io.IOException
 
-class RetrofitNetworkClient : NetworkClient {
-    private val TRACK_BASE_URL = "https://itunes.apple.com"
+class RetrofitNetworkClient(
+    private val trackService: TracksApiService
+) : NetworkClient {
 
-    private val retrofit = Retrofit.Builder()
-        .baseUrl(TRACK_BASE_URL)
-        .addConverterFactory(GsonConverterFactory.create())
-        .build()
-
-    private val trackService: TracksApiService = retrofit.create(TracksApiService::class.java)
     private val activeCalls = mutableSetOf<Call<TrackSearchResponse>>()
 
     override fun doRequest(request: TrackSearchRequest): Response {

@@ -4,25 +4,25 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
 import androidx.core.view.isVisible
-import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.example.playlistmaker.R
-import com.example.playlistmaker.creator.Creator
 import com.example.playlistmaker.databinding.ActivityAudioPlayerBinding
 import com.example.playlistmaker.domain.player.model.PlayerState
 import com.example.playlistmaker.domain.search.model.Track
 import com.example.playlistmaker.ui.common.StateViewTools
 import com.example.playlistmaker.ui.common.navigation.TrackParcelable
 import com.example.playlistmaker.ui.player.view_model.AudioPlayerViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import org.koin.core.parameter.parametersOf
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
 
 const val TRACK_EXTRA_KEY = "track"
 
-class AudioPlayerActivity : AppCompatActivity() {
+class AudioPlayerActivity(): AppCompatActivity() {
     private lateinit var binding: ActivityAudioPlayerBinding
     private var viewModel: AudioPlayerViewModel? = null
 
@@ -37,8 +37,9 @@ class AudioPlayerActivity : AppCompatActivity() {
             return
         }
 
-        val factory = Creator.provideAudioPlayerFactory(track)
-        val playerViewModel = ViewModelProvider(this, factory)[AudioPlayerViewModel::class.java]
+        val playerViewModel: AudioPlayerViewModel by viewModel {
+            parametersOf(track)
+        }
         viewModel = playerViewModel
 
         binding.playBtn.isEnabled = false

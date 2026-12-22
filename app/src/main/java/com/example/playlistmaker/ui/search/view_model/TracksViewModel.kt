@@ -1,7 +1,6 @@
 package com.example.playlistmaker.ui.search.view_model
 
 import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -13,6 +12,7 @@ import com.example.playlistmaker.domain.search.model.Track
 import com.example.playlistmaker.ui.common.SingleLiveEvent
 
 class TracksViewModel(
+    private val handler: Handler,
     private val tracksInteractor: TracksInteractor,
     private val searchHistoryInteractor: SearchHistoryInteractor
 ) : ViewModel() {
@@ -23,8 +23,6 @@ class TracksViewModel(
     fun observeState(): LiveData<SearchUiState> = stateLiveData
 
     fun observeOpenPlayer(): LiveData<Track> = openPlayerEvent
-
-    private val handler = Handler(Looper.getMainLooper())
     private var searchGeneration = 0
     private var historyTracks = searchHistoryInteractor.getHistory()
     private var isSearchFocused = false

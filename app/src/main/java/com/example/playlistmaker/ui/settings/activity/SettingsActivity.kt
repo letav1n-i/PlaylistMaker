@@ -2,15 +2,15 @@ package com.example.playlistmaker.ui.settings.activity
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.ViewModelProvider
 import com.example.playlistmaker.creator.App
-import com.example.playlistmaker.creator.Creator
 import com.example.playlistmaker.databinding.ActivitySettingsBinding
 import com.example.playlistmaker.ui.settings.view_model.SettingsViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
+    private val viewModel: SettingsViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,8 +18,6 @@ class SettingsActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         val app = application as App
-        val factory = Creator.provideSettingsViewModelFactory(applicationContext)
-        val viewModel = ViewModelProvider(this, factory)[SettingsViewModel::class.java]
 
         binding.themeSwitcher.setOnCheckedChangeListener { _, checked ->
             viewModel.onThemeChanged(checked)

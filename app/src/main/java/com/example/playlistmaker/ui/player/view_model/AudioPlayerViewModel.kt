@@ -1,7 +1,6 @@
 package com.example.playlistmaker.ui.player.view_model
 
 import android.os.Handler
-import android.os.Looper
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -11,7 +10,8 @@ import com.example.playlistmaker.domain.search.model.Track
 
 class AudioPlayerViewModel(
     track: Track,
-    private val playerInteractor: PlayerInteractor
+    private val playerInteractor: PlayerInteractor,
+    private val handler: Handler
 ) : ViewModel() {
 
     private val trackLiveData = MutableLiveData(track)
@@ -25,9 +25,6 @@ class AudioPlayerViewModel(
     fun observeTrack(): LiveData<Track> = trackLiveData
 
     fun observePlayback(): LiveData<PlaybackUiState> = playbackLiveData
-
-
-    private val handler = Handler(Looper.getMainLooper())
 
     private val progressUpdater = object : Runnable {
         override fun run() {
