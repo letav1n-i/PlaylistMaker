@@ -4,8 +4,9 @@ import android.media.MediaPlayer
 import com.example.playlistmaker.domain.player.PlayerRepository
 import java.io.IOException
 
-class PlayerRepositoryImpl : PlayerRepository {
-    private val mediaPlayer = MediaPlayer()
+class PlayerRepositoryImpl(
+    private val mediaPlayer: MediaPlayer
+) : PlayerRepository {
 
     override fun prepare(
         url: String,
